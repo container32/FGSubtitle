@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+    <meta>
+        <file-type type="string">FlightGear add-on metadata</file-type>
+        <format-version type="int">1</format-version>
+    </meta>
+
+    <addon>
+        <identifier type="string">me.container32.FGSubtitle</identifier>
+        <name type="string">FGSubtitle</name>
+        <version type="string">1.0.0</version>
+
+        <authors>
+            <author>
+                <name type="string">container32</name>
+                <url type="string">https://github.com/container32</url>
+            </author>
+        </authors>
+
+        <short-description type="string">
+            Real-time on-screen subtitles for FlightGear aircraft sounds
+        </short-description>
+
+        <long-description type="string">
+            Displays active aircraft sound events as on-screen subtitles in the bottom-right corner, showing directional indicators, volume-based opacity, and pitch-based color coding relative to the camera position.
+        </long-description>
+
+        <license>
+            <designation type="string">MIT</designation>
+            <file type="string">LICENSE</file>
+        </license>
+
+        <min-FG-version type="string">2024.1</min-FG-version>
+        <max-FG-version type="string">none</max-FG-version>
+
+        <urls>
+            <home-page type="string"></home-page>
+            <code-repository type="string"></code-repository>
+        </urls>
+
+        <tags>
+            <tag type="string">Sound</tag>
+            <tag type="string">Subtitles</tag>
+            <tag type="string">Accessibility</tag>
+        </tags>
+    </addon>
+</PropertyList>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+    <meta>
+        <file-type type="string">FlightGear add-on menu bar items</file-type>
+        <format-version type="int">1</format-version>
+    </meta>
+    <menubar-items>
+        <menu>
+            <label>FGSubtitle</label>
+            <item>
+                <label>Show/Hide Subtitles</label>
+                <binding>
+                    <command>nasal</command>
+                    <script><![CDATA[
+                        var ns = globals['__addon[me.container32.FGSubtitle]__'];
+                        if (ns != nil and ns.subtitle != nil) {
+                            if (ns.subtitle.is_subtitle_shown()) {
+                                ns.subtitle.hide_subtitle();
+                                setprop("/addons/by-id/me.container32.FGSubtitle/settings/show-subtitle", 0);
+                            } else {
+                                ns.subtitle.show_subtitle();
+                                setprop("/addons/by-id/me.container32.FGSubtitle/settings/show-subtitle", 1);
+                            }
+                        }
+                    ]]></script>
+                </binding>
+            </item>
+            <item>
+                <label>Toggle Development Mode</label>
+                <binding>
+                    <command>nasal</command>
+                    <script><![CDATA[
+                        var ns = globals['__addon[me.container32.FGSubtitle]__'];
+                        if (ns != nil and ns.subtitle != nil) {
+                            setprop("/addons/by-id/me.container32.FGSubtitle/settings/dev-mode", !ns.subtitle.dev_mode);
+                            ns.subtitle.set_devmode(!ns.subtitle.dev_mode);
+                        }
+                    ]]></script>
+                </binding>
+            </item>
+            <!-- 
+            <item>
+                <label>Reload</label>
+                <binding>
+                    <command>addon-reload</command>
+                    <id>me.container32.FGSubtitle</id>
+                </binding>
+            </item>
+            -->
+            <item>
+                <label>About</label>
+                <binding>
+                    <command>nasal</command>
+                    <script><![CDATA[
+                        canvas.MessageBox.information(
+                            "About",
+                            "FGSubtitle addon v1.0.0 (container32/FGSubtitle @ github)",
+                            buttons = canvas.MessageBox.Ok,
+                        );
+                    ]]></script>
+                </binding>
+            </item>
+        </menu>
+    </menubar-items>
+</PropertyList>
