@@ -395,6 +395,8 @@ var AircraftSound = {
                 st.prev_dist = dist;
             }
 
+            if (volume <= 0.0) continue;
+
             result[path] = {
                 name: name,
                 mode: mode,
