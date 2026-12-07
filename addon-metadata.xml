@@ -34,8 +34,9 @@
         <max-FG-version type="string">none</max-FG-version>
 
         <urls>
-            <home-page type="string"></home-page>
-            <code-repository type="string"></code-repository>
+            <home-page type="string">
+                https://github.com/container32/FGSubtitle
+            </home-page>
         </urls>
 
         <tags>

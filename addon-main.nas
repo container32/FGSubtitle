@@ -1,6 +1,3 @@
-# addon-main.nas
-# Entry point for the FGSubtitle FlightGear add-on.
-
 var subtitle = nil; # FGSubtitle instance
 
 var main = func(addon) {
@@ -10,9 +7,9 @@ var main = func(addon) {
 
     subtitle = fgsubtitle.FGSubtitle.new();
     subtitle.set_devmode(
-        getprop("/addons/by-id/me.container32.FGSubtitle/settings/dev-mode") ?? 0,
+        getprop("/addons/by-id/me.container32.FGSubtitle/addon-devel/settings/dev-mode") ?? 0,
     );
-    if (getprop("/addons/by-id/me.container32.FGSubtitle/settings/show-subtitle")) {
+    if (getprop("/addons/by-id/me.container32.FGSubtitle/addon-devel/settings/show-subtitle")) {
         subtitle.show_subtitle();
     }
 

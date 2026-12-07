@@ -16,10 +16,10 @@
                         if (ns != nil and ns.subtitle != nil) {
                             if (ns.subtitle.is_subtitle_shown()) {
                                 ns.subtitle.hide_subtitle();
-                                setprop("/addons/by-id/me.container32.FGSubtitle/settings/show-subtitle", 0);
+                                setprop("/addons/by-id/me.container32.FGSubtitle/addon-devel/settings/show-subtitle", 0);
                             } else {
                                 ns.subtitle.show_subtitle();
-                                setprop("/addons/by-id/me.container32.FGSubtitle/settings/show-subtitle", 1);
+                                setprop("/addons/by-id/me.container32.FGSubtitle/addon-devel/settings/show-subtitle", 1);
                             }
                         }
                     ]]></script>
@@ -32,7 +32,7 @@
                     <script><![CDATA[
                         var ns = globals['__addon[me.container32.FGSubtitle]__'];
                         if (ns != nil and ns.subtitle != nil) {
-                            setprop("/addons/by-id/me.container32.FGSubtitle/settings/dev-mode", !ns.subtitle.dev_mode);
+                            setprop("/addons/by-id/me.container32.FGSubtitle/addon-devel/settings/dev-mode", !ns.subtitle.dev_mode);
                             ns.subtitle.set_devmode(!ns.subtitle.dev_mode);
                         }
                     ]]></script>

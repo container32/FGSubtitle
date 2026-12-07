@@ -1,13 +1,14 @@
-<?xml version="1.0"?>
-
+<?xml version="1.0" encoding="UTF-8"?>
 <PropertyList>
   <addons>
     <by-id>
       <me.container32.FGSubtitle>
-        <settings>
-          <show-subtitle userarchive="y">0</show-subtitle>
-          <dev-mode userarchive="y">0</dev-mode>
-        </settings>
+        <addon-devel>
+          <settings>
+            <show-subtitle userarchive="y">0</show-subtitle>
+            <dev-mode userarchive="y">0</dev-mode>
+          </settings>
+        </addon-devel>
       </me.container32.FGSubtitle>
     </by-id>
   </addons>

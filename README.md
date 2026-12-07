@@ -14,7 +14,7 @@ A FlightGear add-on that displays active aircraft sound events as real-time on-s
 
 ### Installation
 
-See [wiki.flightgear.org/Addon#Installing_an_addon](https://wiki.flightgear.org/Addon#Installing_an_addon) for instructions.
+You can download the addon from the [latest release](https://github.com/container32/FGSubtitle/releases/latest). For installation, see [wiki.flightgear.org/Addon#Installing_an_addon](https://wiki.flightgear.org/Addon#Installing_an_addon) for the steps.
 
 ### Usage
 
