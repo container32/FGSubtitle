@@ -52,10 +52,11 @@
                 <binding>
                     <command>nasal</command>
                     <script><![CDATA[
+                        var version = globals['__addon[me.container32.FGSubtitle]__']._addon_version;
                         canvas.MessageBox.information(
                             "About",
-                            "FGSubtitle addon v1.0.1 (container32/FGSubtitle @ github)",
-                            buttons = canvas.MessageBox.Ok,
+                            "FGSubtitle addon " ~ version ~ " by container32@github",
+                            buttons = canvas.MessageBox.Ok
                         );
                     ]]></script>
                 </binding>

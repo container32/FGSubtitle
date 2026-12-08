@@ -1,3 +1,4 @@
+var _addon_version = nil;
 var subtitle = nil; # FGSubtitle instance
 
 var main = func(addon) {
@@ -13,6 +14,7 @@ var main = func(addon) {
         subtitle.show_subtitle();
     }
 
+    _addon_version = addon.version.str();
     logprint(LOG_INFO, addon.name, " Add-on initialized from path ", addon.basePath);
 };
 
