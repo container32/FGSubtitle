@@ -1,10 +1,6 @@
 # aircraft_sound.nas
 # Parses FlightGear XML sound configuration and computes active sound instances at camera position.
 
-if (!contains(globals, "property_evaluator")) {
-    io.load_nasal("Nasal/property_evaluator.nas", "property_evaluator");
-}
-
 var AircraftSound = {
     MAX_PROP: 5,
     SPEED_OF_SOUND: 343.3,

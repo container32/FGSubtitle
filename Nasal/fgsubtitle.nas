@@ -1,10 +1,6 @@
 # fgsubtitle.nas
 # Renders real-time audio subtitles in the bottom-right corner using screen.window.
 
-if (!contains(globals, "aircraft_sound")) {
-    io.load_nasal("Nasal/aircraft_sound.nas", "aircraft_sound");
-}
-
 var FGSubtitle = {
     UPDATE_INTERVAL: 0.1,
     MIN_PITCH: 0.1,

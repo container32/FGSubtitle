@@ -1,10 +1,33 @@
 var _addon_version = nil;
+var _self = caller(0)[0];
+var _modules = ["property_evaluator", "aircraft_sound", "fgsubtitle"];
+
 var subtitle = nil; # FGSubtitle instance
 
+var _loadNasal = func(file, module, target_ns) {
+    var name = "__temp_ns_" ~ module;
+    io.load_nasal(file, name);
+    target_ns[module] = globals[name];
+    delete(globals, name);
+};
+
+var _loadModules = func(basePath, modules, target_ns) {
+    foreach (var mod; modules) {
+        if (!contains(globals, mod)) {
+            _loadNasal(basePath ~ "/Nasal/" ~ mod ~ ".nas", mod, target_ns);
+        }
+    }
+    foreach (var name; modules) {
+        foreach (var mod; modules) {
+            if (mod != name and !contains(target_ns[name], mod)) {
+                target_ns[name][mod] = target_ns[mod];
+            }
+        }
+    }
+};
+
 var main = func(addon) {
-    io.load_nasal(addon.basePath ~ "/Nasal/property_evaluator.nas", "property_evaluator");
-    io.load_nasal(addon.basePath ~ "/Nasal/aircraft_sound.nas", "aircraft_sound");
-    io.load_nasal(addon.basePath ~ "/Nasal/fgsubtitle.nas", "fgsubtitle");
+    _loadModules(addon.basePath, _modules, _self);
 
     subtitle = fgsubtitle.FGSubtitle.new();
     subtitle.set_devmode(
